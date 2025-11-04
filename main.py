@@ -59,6 +59,18 @@ def ray_caster(point, mirror, poll_rate=10, ray_num=1, ray_dist=50):
 
 if __name__ == "__main__":
     # Point object
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="A ray caster setup for learning Ray Optics"
+    )
+    parser.add_argument(
+        "--setup",
+        "-s",
+        action="store_true",
+        help="User can plot only the setup with no rays",
+    )
+    args = parser.parse_args()
 
     s1 = np.array([1, 5])
 
@@ -69,18 +81,19 @@ if __name__ == "__main__":
 
     fig, ax = plt.subplots()  # Create a figure containing a single Axes.
     ax.plot([points[0] for points in m1], [points[1] for points in m1], color="black")
-    ax.scatter(
-        [points[0] for points in rays],
-        [points[1] for points in rays],
-        color="red",
-        alpha=0.2,
-    )
-    ax.scatter(
-        [points[0] for points in intersects],
-        [points[1] for points in intersects],
-        color="blue",
-        alpha=1,
-    )
+    if not args.setup:
+        ax.scatter(
+            [points[0] for points in rays],
+            [points[1] for points in rays],
+            color="red",
+            alpha=0.2,
+        )
+        ax.scatter(
+            [points[0] for points in intersects],
+            [points[1] for points in intersects],
+            color="blue",
+            alpha=1,
+        )
 
     ax.scatter([s1[0]], [s1[1]], color="green")
     plt.show()  # Show the figure.
